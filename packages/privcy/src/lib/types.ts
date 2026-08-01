@@ -28,3 +28,5 @@ export type i18nStrings = {
 export type ViewState = {
   view: 'start' | 'settings';
 };
+
+export type ConsentRecordMethod = 'rejected' | 'allowed' | 'customized';

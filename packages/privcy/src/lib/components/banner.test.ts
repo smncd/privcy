@@ -2,12 +2,9 @@ import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { reactive } from '@privcy/dom';
 import banner from './banner';
 import Controller from '../services/controller';
-import Categories from '../services/categories';
-import type { ViewState, i18nStrings } from '../types';
-import type {
-  ConsentRecordMethod,
-  ConsentRecordStore,
-} from '../services/consent';
+import { Categories } from '../models/categories';
+import type { ConsentRecordMethod, ViewState, i18nStrings } from '../types';
+import type { ConsentRecordStore } from '../services/consent';
 
 describe('banner()', () => {
   const clearDOM = () => {

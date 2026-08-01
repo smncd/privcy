@@ -16,7 +16,7 @@ type Data = Record<
   }
 >;
 
-export default class Categories {
+export class Categories {
   /**
    * Array containing the IDs of categories.
    */
