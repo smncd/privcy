@@ -57,4 +57,9 @@ export default defineConfig({
       filename: 'stats.html',
     }),
   ],
+  resolve: {
+    alias: {
+      '@lib': resolve(__dirname, 'src', 'lib'),
+    },
+  },
 });

@@ -8,10 +8,10 @@
 
 import { htmlStringToCollection, tag, type Reactive } from '@privcy/dom';
 import Button from './button';
-import { ConsentRecordStore, Controller } from '../services';
-import type { Categories } from '../models';
-import type { i18nStrings, ViewState } from '../types';
-import { c } from '../utils';
+import { ConsentRecordStore, Controller } from '@lib/services';
+import type { Categories } from '@lib/models';
+import type { i18nStrings, ViewState } from '@lib/types';
+import { c } from '@lib/utils';
 
 export type BannerProps = {
   controller: Controller;

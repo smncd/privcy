@@ -1,4 +1,4 @@
-import type { ConsentRecordMethod } from '../types';
+import type { ConsentRecordMethod } from '@lib/types';
 
 /**
  * Consent record.

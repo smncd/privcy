@@ -6,7 +6,7 @@
  * @copyright 2024 Simon Lagerlöf
  */
 
-import { BROADCAST_CHANNEL } from '../constants';
+import { BROADCAST_CHANNEL } from '@lib/constants';
 
 export default function iframeBroadcastChannel(): BroadcastChannel {
   return new BroadcastChannel(BROADCAST_CHANNEL);

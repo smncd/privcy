@@ -6,10 +6,10 @@
  * @copyright 2024 Simon Lagerlöf
  */
 
-import iframeBroadcastChannel from './iframe-broadcast-channel';
-import { type Categories } from '../models';
-import { EMBED_ATTRIBUTE } from '../constants';
+import type { Categories } from '@lib/models';
 import type { ConsentRecordStore } from './consent';
+import iframeBroadcastChannel from './iframe-broadcast-channel';
+import { EMBED_ATTRIBUTE } from '@lib/constants';
 
 export class Controller {
   /**

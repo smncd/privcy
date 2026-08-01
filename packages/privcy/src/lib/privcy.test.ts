@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
-import Privcy from '../main';
-import { EMBED_ATTRIBUTE } from './constants';
-import { Categories } from './models';
+import { Privcy } from '@lib/privcy';
+import { EMBED_ATTRIBUTE } from '@lib/constants';
+import { Categories } from '@lib/models';
 
 describe('Privcy', () => {
   const clearCookies = () => {

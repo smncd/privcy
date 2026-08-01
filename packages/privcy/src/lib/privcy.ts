@@ -1,13 +1,13 @@
 import { reactive } from '@privcy/dom';
-import { EMBED_ATTRIBUTE } from './constants';
+import { EMBED_ATTRIBUTE } from '@lib/constants';
 import {
   ConsentRecordStore,
   Controller,
   iframeBroadcastChannel,
-} from './services';
-import { Categories, type ConsentRecord } from './models';
-import { Banner, type BannerProps } from './components';
-import type { DeepPartial, ViewState, i18nStrings } from './types';
+} from '@lib/services';
+import { Categories, type ConsentRecord } from '@lib/models';
+import { Banner, type BannerProps } from '@lib/components';
+import type { DeepPartial, ViewState, i18nStrings } from '@lib/types';
 
 export type PrivcyProps = {
   target?: Element;

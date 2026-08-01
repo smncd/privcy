@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Categories } from '../models';
+import { Categories } from '@lib/models';
 import { ConsentRecordStore } from './consent';
 
 vi.mock('../utils/cookies', () => ({
