@@ -1,6 +1,6 @@
 import { type Categories, ConsentRecord } from '../models';
+import { getCookie, setCookie } from '../utils';
 import type { ConsentRecordMethod } from '../types';
-import { getCookie, setCookie } from '../utils/cookies';
 
 /**
  * Consent record store. Manages the user consent record, a single cookie

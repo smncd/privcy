@@ -7,11 +7,11 @@
  */
 
 import iframeBroadcastChannel from './iframe-broadcast-channel';
-import type Categories from '../models/categories';
+import { type Categories } from '../models';
 import { EMBED_ATTRIBUTE } from '../constants';
 import type { ConsentRecordStore } from './consent';
 
-export default class Controller {
+export class Controller {
   /**
    * All category IDs.
    */

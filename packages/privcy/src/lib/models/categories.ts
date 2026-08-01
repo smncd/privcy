@@ -6,7 +6,7 @@
  * @copyright 2024 Simon Lagerlöf
  */
 
-import { simpleInsecureHash } from '../utils/helpers';
+import { simpleInsecureHash } from '../utils';
 
 type Data = Record<
   string,
