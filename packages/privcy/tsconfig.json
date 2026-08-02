@@ -11,7 +11,10 @@
     "useDefineForClassFields": true,
     "allowJs": true,
     "checkJs": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "paths": {
+      "@lib/*": ["./src/lib/*"],
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.js"],
   "references": [{ "path": "./tsconfig.node.json" }]

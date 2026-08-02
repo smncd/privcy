@@ -6,7 +6,7 @@
  * @copyright 2024 Simon Lagerlöf
  */
 
-import { simpleInsecureHash } from '../utils/helpers';
+import { simpleInsecureHash } from '@lib/utils';
 
 type Data = Record<
   string,
@@ -16,7 +16,7 @@ type Data = Record<
   }
 >;
 
-export default class Categories {
+export class Categories {
   /**
    * Array containing the IDs of categories.
    */

@@ -7,12 +7,11 @@
  */
 
 import { htmlStringToCollection, tag, type Reactive } from '@privcy/dom';
-import button from './button';
-import { c } from '../utils/helpers';
-import type Categories from '../services/categories';
-import type Controller from '../services/controller';
-import type { i18nStrings, ViewState } from '../types';
-import type { ConsentRecordStore } from '../services/consent';
+import Button from './button';
+import { ConsentRecordStore, Controller } from '@lib/services';
+import type { Categories } from '@lib/models';
+import type { i18nStrings, ViewState } from '@lib/types';
+import { c } from '@lib/utils';
 
 export type BannerProps = {
   controller: Controller;
@@ -26,7 +25,7 @@ export type BannerProps = {
   strings: i18nStrings;
 };
 
-export default function banner(props: BannerProps) {
+export default function Banner(props: BannerProps) {
   const {
     controller,
     recordStore,
@@ -87,7 +86,7 @@ export default function banner(props: BannerProps) {
   });
 
   const form = (() => {
-    const customizeButton = button({
+    const customizeButton = Button({
       buttonType: 'customize',
       onclick: setSettings,
       innerText: strings.buttons.customize,
@@ -105,7 +104,7 @@ export default function banner(props: BannerProps) {
         choices.replaceChildren(
           ...(view === 'settings'
             ? [
-                button(
+                Button(
                   {
                     buttonType: 'acceptSelected',
                     onclick: () => {
@@ -121,14 +120,14 @@ export default function banner(props: BannerProps) {
                 ),
               ]
             : [
-                button(
+                Button(
                   {
                     buttonType: 'acceptAll',
                     onclick: () => controller.updateConsent(categories.IDs),
                   },
                   strings.buttons.acceptAll,
                 ),
-                button(
+                Button(
                   {
                     buttonType: 'rejectAll',
                     onclick: () => {

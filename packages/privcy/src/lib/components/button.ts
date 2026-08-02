@@ -7,9 +7,9 @@
  */
 
 import { tag, type TagChildren, type TagOptions } from '@privcy/dom';
-import { c } from '../utils/helpers';
+import { c } from '@lib/utils';
 
-export default function button(
+export default function Button(
   options: TagOptions<'button'> & {
     buttonType: string;
   },

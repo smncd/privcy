@@ -6,7 +6,7 @@
  * @copyright 2025 Simon Lagerlöf
  */
 
-import { CLASSNAME_PREFIX } from '../constants';
+import { CLASSNAME_PREFIX } from '@lib/constants';
 
 /**
  * Construct class name separated by '__'.

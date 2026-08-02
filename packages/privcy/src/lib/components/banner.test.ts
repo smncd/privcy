@@ -1,13 +1,9 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
 import { reactive } from '@privcy/dom';
-import banner from './banner';
-import Controller from '../services/controller';
-import Categories from '../services/categories';
-import type { ViewState, i18nStrings } from '../types';
-import type {
-  ConsentRecordMethod,
-  ConsentRecordStore,
-} from '../services/consent';
+import Banner from './banner';
+import type { ConsentRecordMethod, ViewState, i18nStrings } from '../types';
+import { Controller, type ConsentRecordStore } from '../services';
+import { Categories } from '../models';
 
 describe('banner()', () => {
   const clearDOM = () => {
@@ -77,14 +73,14 @@ describe('banner()', () => {
   describe('initialization', () => {
     it('should create a dialog element', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement).toBeInstanceOf(HTMLDialogElement);
     });
 
     it('should contain the title', () => {
       const props = createBannerProps({ title: 'My Custom Title' });
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement.textContent).toContain('My Custom Title');
     });
@@ -93,7 +89,7 @@ describe('banner()', () => {
       const props = createBannerProps({
         description: 'Custom description text',
       });
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement.textContent).toContain('Custom description text');
     });
@@ -102,28 +98,28 @@ describe('banner()', () => {
   describe('start view', () => {
     it('should show accept all button', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement.textContent).toContain('Accept all');
     });
 
     it('should show reject all button', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement.textContent).toContain('Reject all');
     });
 
     it('should show customize button', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement.textContent).toContain('Customize settings');
     });
 
     it('should accept all cookies when accept button clicked', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
       document.body.appendChild(dialogElement);
 
       const acceptButton = dialogElement.querySelector(
@@ -138,7 +134,7 @@ describe('banner()', () => {
 
     it('should reject all cookies when reject button clicked', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
       document.body.appendChild(dialogElement);
 
       const rejectButton = dialogElement.querySelector(
@@ -151,7 +147,7 @@ describe('banner()', () => {
 
     it('should switch to settings view when customize button clicked', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
       document.body.appendChild(dialogElement);
 
       const customizeButton = dialogElement.querySelector(
@@ -166,7 +162,7 @@ describe('banner()', () => {
   describe('settings view', () => {
     it('should display category names', async () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       props.viewState.value.view = 'settings';
       await Promise.resolve();
@@ -177,7 +173,7 @@ describe('banner()', () => {
 
     it('should display category descriptions', async () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       props.viewState.value.view = 'settings';
       await Promise.resolve();
@@ -189,14 +185,14 @@ describe('banner()', () => {
     it('should show save settings button', () => {
       const props = createBannerProps();
       props.viewState.value.view = 'settings';
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement.textContent).toContain('Save settings');
     });
 
     it('should show back button', async () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       props.viewState.value.view = 'settings';
       await Promise.resolve();
@@ -206,7 +202,7 @@ describe('banner()', () => {
 
     it('should switch back to start view when back button clicked', async () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
       document.body.appendChild(dialogElement);
 
       props.viewState.value.view = 'settings';
@@ -222,7 +218,7 @@ describe('banner()', () => {
 
     it('should have toggles for each category', async () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       props.viewState.value.view = 'settings';
       await Promise.resolve();
@@ -237,7 +233,7 @@ describe('banner()', () => {
           allowedCategories: ['analytics'],
         }),
       });
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       props.viewState.value.view = 'settings';
       await Promise.resolve();
@@ -253,7 +249,7 @@ describe('banner()', () => {
 
     it('should save selected categories when save button clicked', async () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
       document.body.appendChild(dialogElement);
 
       props.viewState.value.view = 'settings';
@@ -290,7 +286,7 @@ describe('banner()', () => {
         },
       };
       const props = createBannerProps({ strings: customStrings });
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement.textContent).toContain('Accept Everything');
     });
@@ -304,7 +300,7 @@ describe('banner()', () => {
       };
       const props = createBannerProps({ strings: customStrings });
       props.viewState.value.view = 'settings';
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       await Promise.resolve();
 
@@ -315,14 +311,14 @@ describe('banner()', () => {
   describe('accessibility', () => {
     it('should be a dialog element', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       expect(dialogElement.tagName.toLowerCase()).toBe('dialog');
     });
 
     it('should have focusable buttons', () => {
       const props = createBannerProps();
-      const dialogElement = banner(props);
+      const dialogElement = Banner(props);
 
       const buttons = dialogElement.querySelectorAll('button');
       expect(buttons.length).toBeGreaterThan(0);

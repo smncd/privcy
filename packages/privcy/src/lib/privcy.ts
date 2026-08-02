@@ -1,11 +1,13 @@
-import banner, { type BannerProps } from './components/banner';
-import Categories from './services/categories';
-import Controller from './services/controller';
-import iframeBroadcastChannel from './services/iframe-broadcast-channel';
-import { EMBED_ATTRIBUTE } from './constants';
-import { type DeepPartial, type ViewState, type i18nStrings } from './types';
 import { reactive } from '@privcy/dom';
-import { ConsentRecord, ConsentRecordStore } from './services/consent';
+import { EMBED_ATTRIBUTE } from '@lib/constants';
+import {
+  ConsentRecordStore,
+  Controller,
+  iframeBroadcastChannel,
+} from '@lib/services';
+import { Categories, type ConsentRecord } from '@lib/models';
+import { Banner, type BannerProps } from '@lib/components';
+import type { DeepPartial, ViewState, i18nStrings } from '@lib/types';
 
 export type PrivcyProps = {
   target?: Element;
@@ -94,7 +96,7 @@ export class Privcy {
       strings: this.#strings,
     };
 
-    this.#banner = banner(this.#bannerProps);
+    this.#banner = Banner(this.#bannerProps);
 
     props.target.appendChild(this.#banner);
 

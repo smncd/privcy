@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import tsConfigPaths from 'vite-tsconfig-paths';
 import dts from 'vite-plugin-dts';
 import { visualizer } from 'rollup-plugin-visualizer';
 import packageJson from './package.json';
@@ -51,6 +52,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    tsConfigPaths(),
     dts({ rollupTypes: true }),
     visualizer({
       emitFile: true,

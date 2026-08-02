@@ -6,12 +6,12 @@
  * @copyright 2024 Simon Lagerlöf
  */
 
-import iframeBroadcastChannel from './iframe-broadcast-channel';
-import type Categories from './categories';
-import { EMBED_ATTRIBUTE } from '../constants';
+import type { Categories } from '@lib/models';
 import type { ConsentRecordStore } from './consent';
+import iframeBroadcastChannel from './iframe-broadcast-channel';
+import { EMBED_ATTRIBUTE } from '@lib/constants';
 
-export default class Controller {
+export class Controller {
   /**
    * All category IDs.
    */

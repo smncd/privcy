@@ -1,10 +1,8 @@
 import { describe, expect, it, beforeEach, vi } from 'vitest';
-import Controller from './controller';
-import Categories from './categories';
-import type {
-  ConsentRecordMethod,
-  ConsentRecordStore,
-} from './consent';
+import { Controller } from './controller';
+import { type ConsentRecordStore } from './consent';
+import { Categories } from '@lib/models';
+import type { ConsentRecordMethod } from '@lib/types';
 
 function createCategoriesMock() {
   return new Categories({

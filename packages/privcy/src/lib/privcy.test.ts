@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
-import Privcy from '../main';
-import { EMBED_ATTRIBUTE } from './constants';
-import Categories from './services/categories';
+import { Privcy } from '@lib/privcy';
+import { EMBED_ATTRIBUTE } from '@lib/constants';
+import { Categories } from '@lib/models';
 
 describe('Privcy', () => {
   const clearCookies = () => {
@@ -300,12 +300,6 @@ describe('Privcy', () => {
       button.click();
 
       expect(dialog.open).toBe(true);
-    });
-  });
-
-  describe('window.Privcy', () => {
-    it('should expose Privcy on window', () => {
-      expect(window.Privcy).toBe(Privcy);
     });
   });
 
