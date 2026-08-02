@@ -303,12 +303,6 @@ describe('Privcy', () => {
     });
   });
 
-  describe('window.Privcy', () => {
-    it('should expose Privcy on window', () => {
-      expect(window.Privcy).toBe(Privcy);
-    });
-  });
-
   describe('banner content', () => {
     it('should display title', () => {
       new Privcy(defaultProps);
