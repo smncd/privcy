@@ -1,5 +1,19 @@
 # privcy
 
+## 0.12.0
+
+### Minor Changes
+
+- 2092965: Semi-Breaking*: Consent Record. Stores a anonymous record of the users consent action, with info such as timestamp, method of consent, and status for each category. (*Users will be re-prompted for consent)
+
+### Patch Changes
+
+- 4a7fa54: Simplify categories hash
+- e641792: Restructure `src` dir
+- 9eb26e3: Move `@privcy/dom` to dev deps to avoid install errors
+- b5643dd: move cookie functions to separate file
+- a1e1026: Restructure tests
+
 ## 0.11.6
 
 ### Patch Changes
