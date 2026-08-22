@@ -29,11 +29,9 @@
     "build": "vite build",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "@privcy/dom": "workspace:*"
-  },
   "devDependencies": {
     "@types/node": "^24.9.2",
+    "@privcy/dom": "workspace:*",
     "@privcy/dummy-data": "workspace:*",
     "rollup-plugin-visualizer": "^6.0.5",
     "terser": "^5.44.0",

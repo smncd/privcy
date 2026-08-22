@@ -84,11 +84,10 @@ importers:
   packages/dummy-data: {}
 
   packages/privcy:
-    dependencies:
+    devDependencies:
       '@privcy/dom':
         specifier: workspace:*
         version: link:../dom
-    devDependencies:
       '@privcy/dummy-data':
         specifier: workspace:*
         version: link:../dummy-data
