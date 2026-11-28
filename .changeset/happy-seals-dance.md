@@ -1,5 +1,0 @@
----
-privcy: patch
----
-
-Upgrade dependencies
