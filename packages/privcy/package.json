@@ -30,14 +30,14 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@types/node": "^24.9.2",
     "@privcy/dom": "workspace:*",
     "@privcy/dummy-data": "workspace:*",
-    "rollup-plugin-visualizer": "^6.0.5",
-    "terser": "^5.44.0",
-    "tslib": "^2.8.1",
+    "@types/node": "^24.19.4",
+    "rollup-plugin-visualizer": "^6.0.11",
+    "terser": "^5.51.4",
+    "tslib": "^2.9.1",
     "typescript": "^5.9.3",
-    "vite": "^7.1.12",
+    "vite": "^7.3.8",
     "vite-plugin-dts": "^4.5.4"
   },
   "repository": "https://gitlab.com/smncd/privcy/",
