@@ -81,16 +81,11 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  packages/dummy-data: {}
-
   packages/privcy:
     devDependencies:
       '@privcy/dom':
         specifier: workspace:*
         version: link:../dom
-      '@privcy/dummy-data':
-        specifier: workspace:*
-        version: link:../dummy-data
       '@types/node':
         specifier: ^24.19.4
         version: 24.19.4

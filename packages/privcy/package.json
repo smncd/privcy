@@ -31,7 +31,6 @@
   },
   "devDependencies": {
     "@privcy/dom": "workspace:*",
-    "@privcy/dummy-data": "workspace:*",
     "@types/node": "^24.19.4",
     "rollup-plugin-visualizer": "^6.0.11",
     "terser": "^5.51.4",
