@@ -1,5 +1,11 @@
 # privcy
 
+## 0.12.2
+
+### Patch Changes
+
+- 8ae5180: Remove dummy data package
+
 ## 0.12.1
 
 ### Patch Changes
