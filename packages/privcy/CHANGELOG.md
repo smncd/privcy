@@ -1,5 +1,12 @@
 # privcy
 
+## 0.12.5
+
+### Patch Changes
+
+- 75b9781: Fix linting issues
+- 75b9781: Fix linter findings
+
 ## 0.12.4
 
 ### Patch Changes
