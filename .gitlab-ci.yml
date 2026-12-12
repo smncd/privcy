@@ -78,6 +78,9 @@ publish-privcy:
       aud: "npm:registry.npmjs.org"
 
   before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends ca-certificates
+    - update-ca-certificates
     - corepack enable
     - corepack prepare pnpm@12.12.1 --activate
 
