@@ -6,177 +6,177 @@
  * @copyright 2024 Simon Lagerlöf
  */
 
-import { htmlStringToCollection, tag, type Reactive } from '@privcy/dom';
-import Button from './button';
-import { ConsentRecordStore, Controller } from '@lib/services';
 import type { Categories } from '@lib/models';
+import type { ConsentRecordStore, Controller } from '@lib/services';
 import type { i18nStrings, ViewState } from '@lib/types';
 import { c } from '@lib/utils';
+import { htmlStringToCollection, type Reactive, tag } from '@privcy/dom';
+import Button from './button';
 
 export type BannerProps = {
-  controller: Controller;
-  recordStore: ConsentRecordStore;
-  categories: Categories;
+	controller: Controller;
+	recordStore: ConsentRecordStore;
+	categories: Categories;
 
-  viewState: Reactive<ViewState>;
+	viewState: Reactive<ViewState>;
 
-  title: string;
-  description: string;
-  strings: i18nStrings;
+	title: string;
+	description: string;
+	strings: i18nStrings;
 };
 
 export default function Banner(props: BannerProps) {
-  const {
-    controller,
-    recordStore,
-    categories,
-    viewState,
-    title,
-    description,
-    strings,
-  } = props;
+	const {
+		controller,
+		recordStore,
+		categories,
+		viewState,
+		title,
+		description,
+		strings,
+	} = props;
 
-  const allowedCategories = () => recordStore.allowedCategories;
+	const allowedCategories = () => recordStore.allowedCategories;
 
-  let requestedCategories = allowedCategories();
+	let requestedCategories = allowedCategories();
 
-  const setSettings = (event: Event) => {
-    event.preventDefault();
-    viewState.value.view =
-      viewState.value.view === 'settings' ? 'start' : 'settings';
-  };
+	const setSettings = (event: Event) => {
+		event.preventDefault();
+		viewState.value.view =
+			viewState.value.view === 'settings' ? 'start' : 'settings';
+	};
 
-  const includeCategory = (category: string) => {
-    if (requestedCategories.includes(category)) {
-      requestedCategories = requestedCategories.filter(
-        (cat) => cat !== category,
-      );
-    } else {
-      requestedCategories.push(category);
-    }
-  };
+	const includeCategory = (category: string) => {
+		if (requestedCategories.includes(category)) {
+			requestedCategories = requestedCategories.filter(
+				(cat) => cat !== category,
+			);
+		} else {
+			requestedCategories.push(category);
+		}
+	};
 
-  const categoriesDom = () =>
-    categories.toArray().map((category) =>
-      tag(
-        'li',
-        { class: c('category') },
-        tag('h3', { class: c('category', 'name') }, category.name),
-        tag('p', { class: c('category', 'description') }, category.description),
-        tag(
-          'label',
-          {
-            class: c('category', 'checkbox'),
-          },
-          tag('input', {
-            type: 'checkbox',
-            checked: allowedCategories().includes(category.id),
-            onchange: () => includeCategory(category.id),
-          }),
-          tag('span', {}, `${strings.categories.enable} ${category.name}`),
-        ),
-      ),
-    );
+	const categoriesDom = () =>
+		categories.toArray().map((category) =>
+			tag(
+				'li',
+				{ class: c('category') },
+				tag('h3', { class: c('category', 'name') }, category.name),
+				tag('p', { class: c('category', 'description') }, category.description),
+				tag(
+					'label',
+					{
+						class: c('category', 'checkbox'),
+					},
+					tag('input', {
+						type: 'checkbox',
+						checked: allowedCategories().includes(category.id),
+						onchange: () => includeCategory(category.id),
+					}),
+					tag('span', {}, `${strings.categories.enable} ${category.name}`),
+				),
+			),
+		);
 
-  const categoriesList = tag('ul', { class: c('categories') });
-  viewState.subscribe(({ view }) => {
-    categoriesList.replaceChildren(
-      ...(view === 'settings' ? categoriesDom() : []),
-    );
-  });
+	const categoriesList = tag('ul', { class: c('categories') });
+	viewState.subscribe(({ view }) => {
+		categoriesList.replaceChildren(
+			...(view === 'settings' ? categoriesDom() : []),
+		);
+	});
 
-  const form = (() => {
-    const customizeButton = Button({
-      buttonType: 'customize',
-      onclick: setSettings,
-      innerText: strings.buttons.customize,
-    });
-    viewState.subscribe(({ view }) => {
-      customizeButton.innerText =
-        view === 'settings' ? strings.buttons.back : strings.buttons.customize;
-    });
+	const form = (() => {
+		const customizeButton = Button({
+			buttonType: 'customize',
+			onclick: setSettings,
+			innerText: strings.buttons.customize,
+		});
+		viewState.subscribe(({ view }) => {
+			customizeButton.textContent =
+				view === 'settings' ? strings.buttons.back : strings.buttons.customize;
+		});
 
-    const choices = tag('div', {
-      class: c('buttons', 'choices'),
-    });
-    viewState.subscribe(
-      ({ view }) => {
-        choices.replaceChildren(
-          ...(view === 'settings'
-            ? [
-                Button(
-                  {
-                    buttonType: 'acceptSelected',
-                    onclick: () => {
-                      const willReload = allowedCategories().some(
-                        (category) => !requestedCategories.includes(category),
-                      );
+		const choices = tag('div', {
+			class: c('buttons', 'choices'),
+		});
+		viewState.subscribe(
+			({ view }) => {
+				choices.replaceChildren(
+					...(view === 'settings'
+						? [
+								Button(
+									{
+										buttonType: 'acceptSelected',
+										onclick: () => {
+											const willReload = allowedCategories().some(
+												(category) => !requestedCategories.includes(category),
+											);
 
-                      controller.updateConsent(requestedCategories);
+											controller.updateConsent(requestedCategories);
 
-                      if (willReload) location.reload();
-                    },
-                  },
-                  strings.buttons.saveSettings,
-                ),
-              ]
-            : [
-                Button(
-                  {
-                    buttonType: 'acceptAll',
-                    onclick: () => controller.updateConsent(categories.IDs),
-                  },
-                  strings.buttons.acceptAll,
-                ),
-                Button(
-                  {
-                    buttonType: 'rejectAll',
-                    onclick: () => {
-                      const willReload = allowedCategories().length > 0;
-                      controller.updateConsent([]);
+											if (willReload) location.reload();
+										},
+									},
+									strings.buttons.saveSettings,
+								),
+							]
+						: [
+								Button(
+									{
+										buttonType: 'acceptAll',
+										onclick: () => controller.updateConsent(categories.IDs),
+									},
+									strings.buttons.acceptAll,
+								),
+								Button(
+									{
+										buttonType: 'rejectAll',
+										onclick: () => {
+											const willReload = allowedCategories().length > 0;
+											controller.updateConsent([]);
 
-                      if (willReload) location.reload();
-                    },
-                  },
-                  strings.buttons.rejectAll,
-                ),
-              ]),
-        );
-      },
-      { initialRun: true },
-    );
+											if (willReload) location.reload();
+										},
+									},
+									strings.buttons.rejectAll,
+								),
+							]),
+				);
+			},
+			{ initialRun: true },
+		);
 
-    return tag(
-      'form',
-      {
-        class: c('buttons'),
-        method: 'dialog',
-      },
-      customizeButton,
-      choices,
-    );
-  })();
+		return tag(
+			'form',
+			{
+				class: c('buttons'),
+				method: 'dialog',
+			},
+			customizeButton,
+			choices,
+		);
+	})();
 
-  const dialog = tag(
-    'dialog',
-    {
-      class: c(),
-      onclose: () => (viewState.value.view = 'start'),
-    },
-    tag('h2', { class: c('title') }, title),
-    tag(
-      'div',
-      {
-        class: c('description'),
-      },
-      htmlStringToCollection(description),
-    ),
-    categoriesList,
-    form,
-  );
-  viewState.subscribe(({ view }) => dialog.setAttribute('data-view', view), {
-    initialRun: true,
-  });
+	const dialog = tag(
+		'dialog',
+		{
+			class: c(),
+			onclose: () => (viewState.value.view = 'start'),
+		},
+		tag('h2', { class: c('title') }, title),
+		tag(
+			'div',
+			{
+				class: c('description'),
+			},
+			htmlStringToCollection(description),
+		),
+		categoriesList,
+		form,
+	);
+	viewState.subscribe(({ view }) => dialog.setAttribute('data-view', view), {
+		initialRun: true,
+	});
 
-  return dialog;
+	return dialog;
 }

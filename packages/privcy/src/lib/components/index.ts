@@ -1,1 +1,1 @@
-export { default as Banner, type BannerProps } from './banner';
+export { type BannerProps, default as Banner } from './banner';

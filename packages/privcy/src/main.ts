@@ -10,13 +10,13 @@ import { Privcy } from './lib/privcy';
 import './styles/privcy.css';
 
 declare global {
-  interface Window {
-    Privcy: typeof Privcy;
-  }
+	interface Window {
+		Privcy: typeof Privcy;
+	}
 }
 
 if (typeof window !== 'undefined') {
-  window.Privcy = Privcy;
+	window.Privcy = Privcy;
 }
 
 export default Privcy;

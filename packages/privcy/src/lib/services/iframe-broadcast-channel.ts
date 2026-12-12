@@ -9,5 +9,5 @@
 import { BROADCAST_CHANNEL } from '@lib/constants';
 
 export default function iframeBroadcastChannel(): BroadcastChannel {
-  return new BroadcastChannel(BROADCAST_CHANNEL);
+	return new BroadcastChannel(BROADCAST_CHANNEL);
 }

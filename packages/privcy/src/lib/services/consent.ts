@@ -1,6 +1,6 @@
 import { type Categories, ConsentRecord } from '@lib/models';
-import { getCookie, setCookie } from '@lib/utils';
 import type { ConsentRecordMethod } from '@lib/types';
+import { getCookie, setCookie } from '@lib/utils';
 
 /**
  * Consent record store. Manages the user consent record, a single cookie
@@ -8,195 +8,199 @@ import type { ConsentRecordMethod } from '@lib/types';
  * they did it.
  */
 export class ConsentRecordStore {
-  #cookiePrefix: string;
-  /**
-   * The available categories (including display data).
-   */
-  #categories: Categories;
-  /**
-   * The consent record instance.
-   */
-  #record: ConsentRecord | null = null;
-  /**
-   * Subscribers to update events.
-   */
-  #subscribers: Set<(record: ConsentRecord | null) => void> = new Set();
+	#cookiePrefix: string;
+	/**
+	 * The available categories (including display data).
+	 */
+	#categories: Categories;
+	/**
+	 * The consent record instance.
+	 */
+	#record: ConsentRecord | null = null;
+	/**
+	 * Subscribers to update events.
+	 */
+	#subscribers: Set<(record: ConsentRecord | null) => void> = new Set();
 
-  constructor(categories: Categories, cookiePrefix?: string) {
-    this.#categories = categories;
-    this.#cookiePrefix = cookiePrefix ?? 'privcy';
-    this.load();
-  }
+	constructor(categories: Categories, cookiePrefix?: string) {
+		this.#categories = categories;
+		this.#cookiePrefix = cookiePrefix ?? 'privcy';
+		this.load();
+	}
 
-  /**
-   * The readonly consent record.
-   */
-  public get record(): ConsentRecord | null {
-    return this.#record;
-  }
+	/**
+	 * The readonly consent record.
+	 */
+	public get record(): ConsentRecord | null {
+		return this.#record;
+	}
 
-  /**
-   * Check if a category is "allowed".
-   */
-  public isCategoryAllowed(category: string): boolean {
-    return this.#record?.choices[category] === true;
-  }
+	/**
+	 * Check if a category is "allowed".
+	 */
+	public isCategoryAllowed(category: string): boolean {
+		return this.#record?.choices[category] === true;
+	}
 
-  /**
-   * Check if a category is "rejected".
-   */
-  public isCategoryRejected(category: string): boolean {
-    return this.#record?.choices[category] === false;
-  }
+	/**
+	 * Check if a category is "rejected".
+	 */
+	public isCategoryRejected(category: string): boolean {
+		return this.#record?.choices[category] === false;
+	}
 
-  /**
-   * List of allowed category IDs.
-   */
-  public get allowedCategories(): Array<string> {
-    return this.#categories.IDs.filter((id) => this.isCategoryAllowed(id));
-  }
+	/**
+	 * List of allowed category IDs.
+	 */
+	public get allowedCategories(): Array<string> {
+		return this.#categories.IDs.filter((id) => this.isCategoryAllowed(id));
+	}
 
-  /**
-   * List of rejected category IDs.
-   */
-  public get rejectedCategories(): Array<string> {
-    return this.#categories.IDs.filter((id) => this.isCategoryRejected(id));
-  }
+	/**
+	 * List of rejected category IDs.
+	 */
+	public get rejectedCategories(): Array<string> {
+		return this.#categories.IDs.filter((id) => this.isCategoryRejected(id));
+	}
 
-  /**
-   * The consent status `rejected`, `allowed`, `customized`.
-   */
-  public get consentStatus(): ConsentRecordMethod | undefined {
-    const hasRejected = this.rejectedCategories.length > 0;
-    const hasAllowed = this.allowedCategories.length > 0;
+	/**
+	 * The consent status `rejected`, `allowed`, `customized`.
+	 */
+	public get consentStatus(): ConsentRecordMethod | undefined {
+		const hasRejected = this.rejectedCategories.length > 0;
+		const hasAllowed = this.allowedCategories.length > 0;
 
-    if (
-      [...this.rejectedCategories, ...this.allowedCategories].length !==
-      this.#categories.IDs.length
-    ) {
-      return;
-    }
+		if (
+			[...this.rejectedCategories, ...this.allowedCategories].length !==
+			this.#categories.IDs.length
+		) {
+			return undefined;
+		}
 
-    if (hasRejected && !hasAllowed) return 'rejected';
-    if (hasAllowed && !hasRejected) return 'allowed';
-    if (hasAllowed && hasRejected) return 'customized';
-  }
+		if (hasRejected && !hasAllowed) return 'rejected';
+		if (hasAllowed && !hasRejected) return 'allowed';
+		if (hasAllowed && hasRejected) return 'customized';
 
-  /**
-   * If the user is visiting for the first time (no stored consent record).
-   */
-  public get isFirstVisit(): boolean {
-    return this.consentStatus === undefined;
-  }
+		return undefined;
+	}
 
-  /**
-   * Set and store the consent record.
-   */
-  public setRecord(
-    choices: Record<string, boolean>,
-    method: ConsentRecordMethod,
-  ): void {
-    this.#record = new ConsentRecord(
-      new Date(),
-      this.#categories.toHash(),
-      choices,
-      method,
-    );
+	/**
+	 * If the user is visiting for the first time (no stored consent record).
+	 */
+	public get isFirstVisit(): boolean {
+		return this.consentStatus === undefined;
+	}
 
-    this.store();
-    this.#notify();
-  }
+	/**
+	 * Set and store the consent record.
+	 */
+	public setRecord(
+		choices: Record<string, boolean>,
+		method: ConsentRecordMethod,
+	): void {
+		this.#record = new ConsentRecord(
+			new Date(),
+			this.#categories.toHash(),
+			choices,
+			method,
+		);
 
-  /**
-   * Runs whenever the consent record is updated.
-   * Useful in cases where you need to store the user's consent record.
-   */
-  public onUpdate(
-    cb: (record: ConsentRecord | null) => void | Promise<void>,
-  ): () => void {
-    this.#subscribers.add(cb);
-    return () => {
-      this.#subscribers.delete(cb);
-    };
-  }
+		this.store();
+		this.#notify();
+	}
 
-  /**
-   * Try to load consent record from storake (cookie).
-   */
-  public load(): void {
-    const raw = getCookie(this.#cookieName);
-    if (!raw) {
-      this.#record = null;
-      return;
-    }
+	/**
+	 * Runs whenever the consent record is updated.
+	 * Useful in cases where you need to store the user's consent record.
+	 */
+	public onUpdate(
+		cb: (record: ConsentRecord | null) => void | Promise<void>,
+	): () => void {
+		this.#subscribers.add(cb);
+		return () => {
+			this.#subscribers.delete(cb);
+		};
+	}
 
-    try {
-      const { timestamp, hash, choices, method } = JSON.parse(raw);
+	/**
+	 * Try to load consent record from storake (cookie).
+	 */
+	public load(): void {
+		const raw = getCookie(this.#cookieName);
+		if (!raw) {
+			this.#record = null;
+			return;
+		}
 
-      if (!timestamp || !hash || !choices || !method) {
-        console.warn(
-          '[Privcy] Malformed consent record: missing required fields',
-        );
-        this.#record = null;
-        return;
-      }
+		try {
+			const { timestamp, hash, choices, method } = JSON.parse(raw);
 
-      if (
-        method !== 'rejected' &&
-        method !== 'allowed' &&
-        method !== 'customized'
-      ) {
-        console.warn(
-          '[Privcy] Malformed consent record: invalid method',
-          method,
-        );
-        this.#record = null;
-        return;
-      }
+			if (!timestamp || !hash || !choices || !method) {
+				console.warn(
+					'[Privcy] Malformed consent record: missing required fields',
+				);
+				this.#record = null;
+				return;
+			}
 
-      if (hash !== this.#categories.toHash()) {
-        console.debug('[Privcy] consent record is outdated');
-        this.#record = null;
-        return;
-      }
+			if (
+				method !== 'rejected' &&
+				method !== 'allowed' &&
+				method !== 'customized'
+			) {
+				console.warn(
+					'[Privcy] Malformed consent record: invalid method',
+					method,
+				);
+				this.#record = null;
+				return;
+			}
 
-      this.#record = new ConsentRecord(
-        new Date(timestamp),
-        hash,
-        choices,
-        method,
-      );
-    } catch (error) {
-      console.warn('[Privcy] Failed to parse consent record cookie', error);
-      this.#record = null;
-    }
-  }
+			if (hash !== this.#categories.toHash()) {
+				console.debug('[Privcy] consent record is outdated');
+				this.#record = null;
+				return;
+			}
 
-  /**
-   * Store the consent record as a cookie.
-   */
-  public store(): void {
-    if (!this.#record) return;
+			this.#record = new ConsentRecord(
+				new Date(timestamp),
+				hash,
+				choices,
+				method,
+			);
+		} catch (error) {
+			console.warn('[Privcy] Failed to parse consent record cookie', error);
+			this.#record = null;
+		}
+	}
 
-    try {
-      setCookie(this.#cookieName, this.#record.toString());
-    } catch (error) {
-      console.warn('[Privcy] Failed to store consent record cookie', error);
-    }
-  }
+	/**
+	 * Store the consent record as a cookie.
+	 */
+	public store(): void {
+		if (!this.#record) return;
 
-  /**
-   * Notify all subscribers. Should be fired when the consent record
-   * is set or updated.
-   */
-  #notify(): void {
-    this.#subscribers.forEach((cb) => cb(this.#record));
-  }
+		try {
+			setCookie(this.#cookieName, this.#record.toString());
+		} catch (error) {
+			console.warn('[Privcy] Failed to store consent record cookie', error);
+		}
+	}
 
-  /**
-   * Prefixed cookie name.
-   */
-  get #cookieName(): string {
-    return `${this.#cookiePrefix}__consent_record`;
-  }
+	/**
+	 * Notify all subscribers. Should be fired when the consent record
+	 * is set or updated.
+	 */
+	#notify(): void {
+		for (const cb of this.#subscribers) {
+			cb(this.#record);
+		}
+	}
+
+	/**
+	 * Prefixed cookie name.
+	 */
+	get #cookieName(): string {
+		return `${this.#cookiePrefix}__consent_record`;
+	}
 }

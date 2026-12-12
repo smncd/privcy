@@ -6,27 +6,27 @@
  * @copyright 2024 Simon Lagerlöf
  */
 
-import { tag, type TagChildren, type TagOptions } from '@privcy/dom';
 import { c } from '@lib/utils';
+import { type TagChildren, type TagOptions, tag } from '@privcy/dom';
 
 export default function Button(
-  options: TagOptions<'button'> & {
-    buttonType: string;
-  },
-  ...children: TagChildren
+	options: TagOptions<'button'> & {
+		buttonType: string;
+	},
+	...children: TagChildren
 ) {
-  const className = c('button');
-  const classlist = [
-    className,
-    options.buttonType && `${className}--${options.buttonType}`,
-  ].join(' ');
+	const className = c('button');
+	const classlist = [
+		className,
+		options.buttonType && `${className}--${options.buttonType}`,
+	].join(' ');
 
-  return tag(
-    'button',
-    {
-      ...options,
-      class: classlist,
-    },
-    ...children,
-  );
+	return tag(
+		'button',
+		{
+			...options,
+			class: classlist,
+		},
+		...children,
+	);
 }
