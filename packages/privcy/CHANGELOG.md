@@ -1,5 +1,12 @@
 # privcy
 
+## 0.12.3
+
+### Patch Changes
+
+- d24f2cf: Reload when selected categories differ, not just when the number of allowed categories shrink"
+- f37961f: Improve HTML sanitizing. Reconstruct the DOM rather than trying to filter out the bad elements and attributes
+
 ## 0.12.2
 
 ### Patch Changes
