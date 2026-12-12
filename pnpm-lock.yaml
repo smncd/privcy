@@ -194,7 +194,7 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.0.16)(happy-dom@20.14.6)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)(sass@1.109.0)(terser@5.51.4))
 
-  docs:
+  docs/www:
     devDependencies:
       '@sveltejs/adapter-auto':
         specifier: ^10.0.0
