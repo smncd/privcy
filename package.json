@@ -1,6 +1,7 @@
 {
   "name": "monorepo",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "run-p privcy:dev lint:watch",
     "dev-docs": "pnpm run privcy:build && run-p docs:dev",
@@ -18,15 +19,13 @@
     "format": "biome format --write packages/*/src/"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.1",
-    "@vitest/coverage-v8": "4.0.16",
-    "happy-dom": "^20.14.6",
+    "@biomejs/biome": "^2.6.10",
+    "@changesets/cli": "^3.1.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "happy-dom": "^21.0.4",
     "npm-run-all": "^4.1.5",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.12.1",
-  "dependencies": {
-    "@biomejs/biome": "^2.6.10"
-  }
+  "packageManager": "pnpm@12.12.1"
 }

@@ -1,9 +1,8 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import tsConfigPaths from 'vite-tsconfig-paths';
-import dts from 'vite-plugin-dts';
+import dts from 'unplugin-dts/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
-import packageJson from './package.json';
+import packageJson from './package.json' with { type: 'json' };
 
 const preamble = `/**
  * Privcy.
@@ -16,9 +15,12 @@ const preamble = `/**
  */`;
 
 export default defineConfig({
+  resolve: {
+    tsconfigPaths: true,
+  },
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/main.ts'),
+      entry: resolve(import.meta.dirname, 'src/main.ts'),
       name: 'Privcy',
       fileName: 'privcy',
     },
@@ -37,7 +39,7 @@ export default defineConfig({
         reserved: [],
       },
     },
-    rollupOptions: {
+    rolldownOptions: {
       output: [
         {
           format: 'iife',
@@ -52,8 +54,7 @@ export default defineConfig({
     },
   },
   plugins: [
-    tsConfigPaths(),
-    dts({ rollupTypes: true }),
+    dts({ bundleTypes: true, }),
     visualizer({
       emitFile: true,
       filename: 'stats.html',
