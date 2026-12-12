@@ -13,10 +13,10 @@ describe('htmlStringToCollection', () => {
   });
 
   it('trims input before parsing', () => {
-    const result = htmlStringToCollection('   <section>trimmed</section>   ');
+    const result = htmlStringToCollection('   <p>trimmed</p>   ');
 
     expect(result.length).toBe(1);
-    expect(result[0].tagName).toBe('SECTION');
+    expect(result[0].tagName).toBe('P');
     expect(result[0].textContent).toBe('trimmed');
   });
 
@@ -61,12 +61,26 @@ describe('htmlStringToCollection', () => {
 
   it('keeps non-script lookalike tags', () => {
     const result = htmlStringToCollection(
-      '<description>script-ish text</description><p>ok</p>',
+      '<strong>script-ish text</strong><p>ok</p>',
     );
 
     expect(result.length).toBe(2);
-    expect(result[0].tagName).toBe('DESCRIPTION');
+    expect(result[0].tagName).toBe('STRONG');
     expect(result[1].tagName).toBe('P');
+  });
+
+  it('removes tags that are not in the allowlist', () => {
+    const result = htmlStringToCollection(
+      `<div>
+        <p>Friendly image</p>
+        <img onload="evil()" src="https://example.com/a-png.jpg" />
+        <h1>some heading</h1>
+      </div>`,
+    );
+
+    expect(result.length).toBe(1);
+    expect(result[0].textContent).toBe('Friendly image');
+    expect(result[0].children.length).toBe(1);
   });
 
   it('wraps plain text in a paragraph', () => {
@@ -82,15 +96,13 @@ describe('htmlStringToCollection', () => {
     expect(result.length).toBe(0);
   });
 
-  it('wraps script-only input into a paragraph after scripts are removed', () => {
+  it('turns script-only input into a empty string after scripts are removed', () => {
     const result = htmlStringToCollection(`
       <script>console.log("only script")</script>
       <ScRipT type="module">import 'evil'</ScRipT>
     `);
 
-    expect(result.length).toBe(1);
-    expect(result[0].tagName).toBe('P');
-    expect(result[0].textContent?.trim()).toBe('');
+    expect(result.length).toBe(0);
   });
 
   it('does not wrap when input already contains HTML tags', () => {
