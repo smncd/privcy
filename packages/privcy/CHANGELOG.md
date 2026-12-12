@@ -1,5 +1,11 @@
 # privcy
 
+## 0.12.4
+
+### Patch Changes
+
+-
+
 ## 0.12.3
 
 ### Patch Changes
