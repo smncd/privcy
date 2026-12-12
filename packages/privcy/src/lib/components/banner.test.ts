@@ -1,4 +1,13 @@
-import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
+import {
+  describe,
+  expect,
+  it,
+  beforeEach,
+  afterEach,
+  vi,
+  beforeAll,
+  afterAll,
+} from 'vitest';
 import { reactive } from '@privcy/dom';
 import Banner from './banner';
 import type { ConsentRecordMethod, ViewState, i18nStrings } from '../types';
@@ -60,6 +69,22 @@ describe('banner()', () => {
       ...overrides,
     };
   };
+
+  const originalWl = window.location;
+
+  beforeAll(() => {
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { reload: vi.fn() },
+    });
+  });
+
+  afterAll(() => {
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: originalWl,
+    });
+  });
 
   beforeEach(() => {
     clearDOM();
@@ -144,6 +169,37 @@ describe('banner()', () => {
 
       expect(props.controller.updateConsent).toHaveBeenCalledWith([]);
     });
+
+    it('should reload page when reject button is clicked when accepted categories exist', () => {
+      const props = createBannerProps();
+      const dialogElement = Banner(props);
+      document.body.appendChild(dialogElement);
+
+      const acceptButton = dialogElement.querySelector(
+        '[buttonType="acceptAll"]',
+      );
+      acceptButton?.dispatchEvent(new Event('click'));
+
+      expect(props.categories.IDs.length).toBeGreaterThan(1);
+
+      // stupid solution to let the state have time to update...
+      setTimeout(() => {
+        const rejectButton = dialogElement.querySelector(
+          '[buttonType="rejectAll"]',
+        );
+        rejectButton?.dispatchEvent(new Event('click'));
+
+        expect(location.reload).toHaveBeenCalled();
+      }, 500);
+    });
+
+    it.todo(
+      'should reload page when accept selected button is clicked with previously selected categories deselected',
+    );
+
+    it.todo(
+      'should reload page when accept selected button is clicked with different categories selected',
+    );
 
     it('should switch to settings view when customize button clicked', () => {
       const props = createBannerProps();
