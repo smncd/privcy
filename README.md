@@ -252,7 +252,7 @@ Privcy shipps with a minimal default stylesheet, which can be used like so:
 
 ```html
 <script src="https://unpkg.com/privcy@latest/dist/privcy.js"></script>
-<script src="https://unpkg.com/privcy@latest/dist/privcy.css"></script>
+<link rel="stylesheet" href="https://unpkg.com/privcy@latest/dist/privcy.css" />
 <script>
   new window.Privcy({
     // config ...
