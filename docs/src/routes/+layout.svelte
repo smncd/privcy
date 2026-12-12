@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import Privcy from 'privcy';
-  import 'privcy/dist/style.css';
+  import 'privcy/dist/privcy.css';
   import '../styles/main.scss';
 
   import Footer from '../components/site/Footer.svelte';
