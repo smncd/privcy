@@ -268,8 +268,8 @@ File sizes
 ----------
 |Format                |Size    |gZip   
 |---                   |---     |---    
-|dist/privcy.mjs (ESM) |15.85 kB|4.32 kB
-|dist/privcy.js (IIFE) |6.70 kB |2.73 kB
+|dist/privcy.mjs (ESM) |9.23 kB |3.60 kB
+|dist/privcy.js (IIFE) |9.21 kB |3.59 kB
 
 Disclaimer
 ----------
