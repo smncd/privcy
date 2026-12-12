@@ -108,8 +108,9 @@ export default function Banner(props: BannerProps) {
                   {
                     buttonType: 'acceptSelected',
                     onclick: () => {
-                      const willReload =
-                        requestedCategories.length < allowedCategories().length;
+                      const willReload = allowedCategories().some(
+                        (category) => !requestedCategories.includes(category),
+                      );
 
                       controller.updateConsent(requestedCategories);
 
